@@ -4,365 +4,429 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Līva Bileskalne</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --navy:    #2d3f50;
-      --teal:    #3a8a8a;
-      --teal-lt: #4db6ac;
-      --cream:   #f7f5f0;
-      --text:    #1a2634;
-      --muted:   #6b7c8d;
-      --border:  #dce4ec;
-      --white:   #ffffff;
+      --surface:      #efe9dc;
+      --surface-deep: #e7e0cf;
+      --copy:         #111;
+      --muted:        #3a3a3a;
+      --faint:        #8a8a8a;
+      --border:       #d6cfbf;
+      --accent:       #4a3220;
+      --accent-tint:  rgba(74, 50, 32, 0.05);
     }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; }
 
     body {
+      background: var(--surface);
+      color: var(--copy);
       font-family: 'Inter', sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.7;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(45,63,80,0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(239,233,220,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
-      padding: 0 5%;
-      height: 62px;
+      padding: 0 8%;
+      height: 60px;
     }
-    nav .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: var(--white);
-      letter-spacing: 0.02em;
+    .nav-logo {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--copy);
+      letter-spacing: -0.01em;
     }
-    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
     nav ul li a {
-      color: rgba(255,255,255,0.75);
+      color: var(--faint);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       transition: color 0.2s;
     }
-    nav ul li a:hover { color: var(--teal-lt); }
+    nav ul li a:hover { color: var(--accent); }
+
+    /* ── SHARED LAYOUT ── */
+    .panel {
+      padding: 100px 8%;
+    }
+    .panel-inner { max-width: 1200px; margin: 0 auto; }
+    .panel.deep { background: var(--surface-deep); }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 52px;
+    }
+    .eyebrow .bar { width: 40px; height: 1px; background: var(--accent); flex-shrink: 0; }
+    .eyebrow .text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--faint);
+      letter-spacing: 0.1em;
+    }
+
+    .h-display {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      line-height: 0.95;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+    .h-hero {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      line-height: 1.05;
+      font-weight: 300;
+      letter-spacing: -0.018em;
+    }
+    .h-large {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 300;
+      letter-spacing: -0.015em;
+    }
+    .italic { font-style: italic; }
+    .accent { color: var(--accent); }
+    .muted  { color: var(--muted); }
+    .faint  { color: var(--faint); }
+
+    .body-serif {
+      font-family: 'Newsreader', serif;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .body-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .pull {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .row { display: flex; }
+    .stack { display: flex; flex-direction: column; }
+    .mt-auto { margin-top: auto; }
+    .divider-top { border-top: 1px solid var(--border); padding-top: 48px; }
+    .divider-left { border-left: 1px solid var(--border); padding-left: 60px; }
+    .end { justify-content: flex-end; }
 
     /* ── HERO ── */
     #hero {
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--navy) 0%, #1e3045 60%, #162535 100%);
-      display: flex; align-items: center;
-      padding: 80px 8% 60px;
+      padding: 140px 8% 80px;
+      display: flex; align-items: flex-end;
       position: relative;
-      overflow: hidden;
     }
-    #hero::before {
-      content: '';
-      position: absolute; top: -120px; right: -120px;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(58,138,138,0.18) 0%, transparent 70%);
-    }
-    #hero::after {
-      content: '';
-      position: absolute; bottom: -80px; left: 30%;
-      width: 350px; height: 350px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(77,182,172,0.10) 0%, transparent 70%);
-    }
-    .hero-inner {
-      max-width: 780px;
-      position: relative; z-index: 1;
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 80px;
     }
     .hero-tag {
-      display: inline-block;
-      background: rgba(77,182,172,0.18);
-      color: var(--teal-lt);
-      border: 1px solid rgba(77,182,172,0.35);
-      border-radius: 100px;
-      padding: 5px 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    .hero-name {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    .hero-name span { color: var(--teal-lt); }
-    .hero-title {
-      font-size: 1.15rem;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 0.5rem;
-      font-weight: 400;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--faint);
     }
     .hero-location {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 2rem;
-      display: flex; align-items: center; gap: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--faint);
+    }
+    .hero-name-block {
+      margin-bottom: 60px;
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      align-items: end;
     }
     .hero-bio {
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.75);
-      max-width: 600px;
-      margin-bottom: 2.5rem;
-      line-height: 1.8;
-    }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 28px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.25s;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--teal);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: var(--teal-lt); transform: translateY(-1px); }
-    .btn-ghost {
-      background: transparent;
-      color: rgba(255,255,255,0.8);
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .btn-ghost:hover { border-color: var(--teal-lt); color: var(--teal-lt); }
-
-    /* ── SECTIONS ── */
-    section { padding: 90px 8%; }
-    .section-inner { max-width: 1000px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.6rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      color: var(--navy);
-      margin-bottom: 3rem;
-      font-weight: 600;
-    }
-
-    /* ── SKILLS GRID ── */
-    #about { background: var(--white); }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 2.5rem;
-    }
-    .skill-card {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.2rem 1.4rem;
-      display: flex; align-items: center; gap: 12px;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .skill-card:hover { box-shadow: 0 6px 20px rgba(45,63,80,0.1); transform: translateY(-2px); }
-    .skill-icon {
-      width: 40px; height: 40px;
-      background: linear-gradient(135deg, var(--teal), var(--navy));
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; flex-shrink: 0;
-    }
-    .skill-card span { font-size: 0.9rem; font-weight: 500; color: var(--text); }
-
-    .about-text {
-      font-size: 1.05rem;
-      color: #3d4f5f;
-      line-height: 1.9;
-      max-width: 720px;
-    }
-
-    /* ── TIMELINE ── */
-    #experience { background: var(--cream); }
-    .timeline { position: relative; padding-left: 2rem; }
-    .timeline::before {
-      content: '';
-      position: absolute; left: 0; top: 8px; bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--teal), transparent);
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 3.5rem;
-    }
-    .timeline-item::before {
-      content: '';
-      position: absolute; left: -2.45rem; top: 8px;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--teal);
-      border: 2px solid var(--white);
-      box-shadow: 0 0 0 3px rgba(58,138,138,0.2);
-    }
-    .timeline-company {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.25rem;
-    }
-    .timeline-role {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 0.2rem;
-    }
-    .timeline-date {
-      font-size: 0.82rem;
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1.5;
+      font-weight: 400;
       color: var(--muted);
-      margin-bottom: 0.9rem;
+      max-width: 580px;
     }
-    .timeline-desc {
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: var(--accent); color: var(--surface); }
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--faint);
+    }
+    .btn-ghost:hover { border-color: var(--muted); color: var(--muted); background: transparent; }
+
+    /* ── ABOUT ── */
+    #about { padding: 100px 8%; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+    .skill-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 2rem;
+    }
+    .skill-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: baseline; gap: 14px;
+    }
+    .skill-item:nth-last-child(-n+2) { border-bottom: none; }
+    .skill-num {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .skill-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--copy);
+    }
+    .lang-row {
+      display: flex; gap: 12px;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .lang-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint);
+      border: 1px solid var(--border);
+      padding: 7px 18px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--surface-deep); padding: 100px 8%; }
+    .exp-list { margin-top: 60px; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 60px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: 1px solid var(--border); }
+    .exp-left { display: flex; flex-direction: column; gap: 6px; }
+    .exp-company {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .exp-role {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--copy);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .exp-right { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+    .exp-desc {
+      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
-      color: #4a5e6e;
-      line-height: 1.8;
-    }
-    .timeline-bullets {
-      margin-top: 0.75rem;
-      padding-left: 1.1rem;
-    }
-    .timeline-bullets li {
-      font-size: 0.92rem;
-      color: #4a5e6e;
-      margin-bottom: 0.4rem;
+      font-weight: 300;
+      color: var(--muted);
       line-height: 1.7;
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .exp-bullets li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      font-family: 'Newsreader', serif;
+      color: var(--accent);
+      font-style: italic;
     }
 
     /* ── EDUCATION ── */
-    #education { background: var(--white); }
+    #education { padding: 100px 8%; }
     .edu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      margin-top: 60px;
     }
     .edu-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.8rem;
-      background: var(--cream);
-      transition: box-shadow 0.2s;
+      padding: 40px 40px 40px 0;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .edu-card:hover { box-shadow: 0 8px 24px rgba(45,63,80,0.1); }
-    .edu-icon {
+    .edu-card:nth-child(2) { padding-left: 60px; border-left: 1px solid var(--border); }
+    .edu-num {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
       font-size: 2rem;
-      margin-bottom: 1rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 12px;
     }
     .edu-school {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 0.3rem;
+      font-family: 'Newsreader', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--copy);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
     .edu-degree {
-      font-size: 0.88rem;
-      color: var(--teal);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    .edu-years {
-      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
       color: var(--muted);
     }
-
-    /* ── LANGUAGES ── */
-    .lang-row { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; }
-    .lang-pill {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: 100px;
-      padding: 8px 22px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-    .lang-pill span {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.78rem;
-      margin-left: 6px;
+    .edu-years {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
     }
 
     /* ── CONTACT ── */
-    #contact {
-      background: linear-gradient(135deg, var(--navy) 0%, #1e3045 100%);
-      color: var(--white);
-    }
-    #contact .section-title { color: var(--white); }
+    #contact { background: var(--surface-deep); padding: 100px 8%; }
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.2rem;
-      margin-top: 2rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 60px;
     }
-    .contact-card {
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 1.2rem 1.4rem;
+    .contact-item {
+      padding: 36px 36px 36px 0;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
       text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
     }
-    .contact-card:hover {
-      background: rgba(77,182,172,0.15);
-      border-color: rgba(77,182,172,0.4);
+    .contact-item:not(:first-child) { padding-left: 40px; border-left: 1px solid var(--border); }
+    .contact-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--faint);
     }
-    .contact-card-icon {
-      width: 42px; height: 42px;
-      background: rgba(77,182,172,0.2);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
+    .contact-value {
+      font-family: 'Newsreader', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--copy);
+      letter-spacing: -0.005em;
+      transition: color 0.2s;
     }
-    .contact-card-text { display: flex; flex-direction: column; }
-    .contact-card-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
-    .contact-card-value { font-size: 0.92rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+    a.contact-item:hover .contact-value { color: var(--accent); }
 
     /* ── FOOTER ── */
     footer {
-      background: #111d28;
-      color: rgba(255,255,255,0.35);
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.8rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 8%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-name {
+      font-family: 'Newsreader', serif;
+      font-size: 0.95rem;
+      color: var(--copy);
+    }
+    .footer-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--faint);
+      letter-spacing: 0.04em;
     }
 
-    /* ── SCROLL ANIMATIONS ── */
+    /* ── FADE ANIMATIONS ── */
     .fade-up {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid, .hero-bottom, .contact-grid, .edu-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 20px; }
+      .hero-actions { align-items: flex-start; }
+      .edu-card:nth-child(2) { padding-left: 0; border-left: none; }
+      .contact-item:not(:first-child) { padding-left: 0; border-left: none; }
     }
   </style>
 </head>
@@ -370,7 +434,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="logo">Līva Bileskalne</div>
+    <div class="nav-logo">Līva Bileskalne</div>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -379,209 +443,292 @@
     </ul>
   </nav>
 
-  <!-- HERO -->
+  <!-- ── HERO ── -->
   <section id="hero">
     <div class="hero-inner">
-      <div class="hero-tag">Open to opportunities</div>
-      <h1 class="hero-name">Līva<br /><span>Bileskalne</span></h1>
-      <p class="hero-title">B2B Marketing Manager · Strategic Project Manager</p>
-      <p class="hero-location">📍 Riga, Latvia</p>
-      <p class="hero-bio">
-        A curious and open-minded generalist who thrives in dynamic startup environments
-        and loves a healthy dose of challenges. Your Swiss army knife — eager to learn,
-        develop, and pursue success alongside the team.
-      </p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Get in touch</a>
-        <a href="https://www.linkedin.com/in/liva-bileskalne" target="_blank" class="btn btn-ghost">LinkedIn →</a>
+      <div class="hero-top fade-up">
+        <div class="hero-tag">B2B Marketing · Strategy · Operations</div>
+        <div class="hero-location">Riga, Latvia</div>
+      </div>
+
+      <div class="hero-name-block">
+        <div class="h-display fade-up">Līva</div>
+        <div class="h-display italic accent fade-up">Bileskalne.</div>
+      </div>
+
+      <div class="hero-bottom fade-up">
+        <p class="hero-bio">
+          A curious and open-minded generalist who thrives in dynamic startup environments
+          and loves a healthy dose of challenges.
+        </p>
+        <div class="hero-actions">
+          <div class="pull" style="font-size: 1.3rem; text-align: right;">Your Swiss army knife —<br>eager to learn and grow.</div>
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <a href="mailto:bileskalneliva@gmail.com" class="btn">Get in touch</a>
+            <a href="https://www.linkedin.com/in/liva-bileskalne" target="_blank" class="btn btn-ghost">LinkedIn →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-inner">
-      <p class="section-label">Who I am</p>
-      <h2 class="section-title">The generalist who gets things done</h2>
-      <p class="about-text fade-up">
-        I excel at building things and processes from the ground up, analyzing data to provide
-        insights, assembling high-performing teams, and navigating high-growth environments.
-        My career spans marketing, strategic project management, HR consulting, fundraising,
-        and data analytics — always with a bias for action and an eye on impact.
-      </p>
-
-      <div class="skills-grid">
-        <div class="skill-card fade-up"><div class="skill-icon">📣</div><span>B2B Marketing</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">⚙️</div><span>Operations Management</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">🚀</div><span>Product Marketing</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">📊</div><span>Data Analytics</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">🔍</div><span>SEO & Content</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">🤝</div><span>Stakeholder Management</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">🏗️</div><span>Process Design</span></div>
-        <div class="skill-card fade-up"><div class="skill-icon">💡</div><span>Strategic Planning</span></div>
+  <!-- ── ABOUT ── -->
+  <section id="about" class="panel">
+    <div class="panel-inner">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 52px;">
+        <div class="eyebrow" style="margin-bottom: 0;">
+          <div class="bar"></div>
+          <div class="text">Who I am</div>
+        </div>
+        <div class="section-counter">01 / 04</div>
       </div>
 
-      <div class="lang-row">
-        <div class="lang-pill">🇱🇻 Latvian <span>Native</span></div>
-        <div class="lang-pill">🇬🇧 English <span>Full Professional</span></div>
+      <div class="about-grid">
+        <div class="fade-up">
+          <div class="h-large" style="margin-bottom: 1.5rem;">The generalist<br><span class="italic accent">who gets things done.</span></div>
+          <p class="body-text" style="margin-bottom: 1.2rem;">
+            I excel at building things and processes from the ground up, analyzing data to provide insights,
+            assembling high-performing teams, and navigating high-growth environments.
+          </p>
+          <p class="body-text">
+            My career spans B2B marketing, strategic project management, HR consulting, fundraising,
+            and data analytics — always with a bias for action and an eye on impact.
+          </p>
+          <div class="lang-row" style="margin-top: 2rem;">
+            <div class="lang-pill">🇱🇻 Latvian — Native</div>
+            <div class="lang-pill">🇬🇧 English — Full Professional</div>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <div style="font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.5rem;">Core skills</div>
+          <div class="skill-list">
+            <div class="skill-item"><span class="skill-num">01</span><span class="skill-name">B2B Marketing</span></div>
+            <div class="skill-item"><span class="skill-num">02</span><span class="skill-name">Operations Management</span></div>
+            <div class="skill-item"><span class="skill-num">03</span><span class="skill-name">Product Marketing</span></div>
+            <div class="skill-item"><span class="skill-num">04</span><span class="skill-name">Data Analytics</span></div>
+            <div class="skill-item"><span class="skill-num">05</span><span class="skill-name">SEO &amp; Content</span></div>
+            <div class="skill-item"><span class="skill-num">06</span><span class="skill-name">Stakeholder Mgmt</span></div>
+            <div class="skill-item"><span class="skill-num">07</span><span class="skill-name">Process Design</span></div>
+            <div class="skill-item"><span class="skill-num">08</span><span class="skill-name">Strategic Planning</span></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-inner">
-      <p class="section-label">Career</p>
-      <h2 class="section-title">Experience</h2>
-
-      <div class="timeline">
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">WorkFlex · Amsterdam</div>
-          <div class="timeline-role">B2B Marketing Manager</div>
-          <div class="timeline-date">May 2024 – Present · 2 years</div>
-          <p class="timeline-desc">
-            Driving marketing initiatives to scale WorkFlex and enter new markets.
-            WorkFlex is among the fastest-growing HR Tech startups in the DACH region —
-            empowering employees to work remotely and travel without compliance risks.
-          </p>
-          <ul class="timeline-bullets">
-            <li>Content marketing, social media & SEO strategy</li>
-            <li>Events planning and website development</li>
-            <li>New market entry campaigns</li>
-          </ul>
+      <div class="end row" style="margin-top: 80px;">
+        <div class="pull" style="font-size: 1.4rem; text-align: right; max-width: 60%;">
+          Building from the ground up.<br>Navigating high-growth environments.
         </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">WorkFlex · Amsterdam</div>
-          <div class="timeline-role">Strategic Project Manager</div>
-          <div class="timeline-date">July 2022 – May 2024 · 1 yr 11 mos</div>
-          <p class="timeline-desc">
-            Joined WorkFlex in its early days, leveraging a generalist skillset to play a key role
-            in setting the company up for hypergrowth across marketing, sales enablement, and people operations.
-          </p>
-        </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">ERDA · Riga</div>
-          <div class="timeline-role">Project Director</div>
-          <div class="timeline-date">Nov 2021 – May 2022 · 7 months</div>
-          <p class="timeline-desc">
-            Led strategic projects at a leading Baltic HR & communications agency, working closely
-            with C-level executives across IT, utilities, and retail industries.
-          </p>
-          <ul class="timeline-bullets">
-            <li>Employer branding strategies for five prominent companies</li>
-            <li>Job market research across regions of Latvia</li>
-            <li>Employee satisfaction surveys with C-level presentations</li>
-            <li>HR & business process setup and performance tracking</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">ERDA · Riga</div>
-          <div class="timeline-role">Project Manager</div>
-          <div class="timeline-date">Feb 2020 – Nov 2021 · 1 yr 10 mos</div>
-          <p class="timeline-desc">
-            Managed complex client projects with diverse stakeholders, honing skills in
-            adaptability, communication, and resource allocation.
-          </p>
-        </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">Riga Jurmala Music Festival · Riga</div>
-          <div class="timeline-role">Development Manager</div>
-          <div class="timeline-date">May 2019 – Nov 2021 · 2 yrs 7 mos</div>
-          <p class="timeline-desc">
-            One of Europe's premier summer classical music festivals. Helped put Latvia on
-            the international map of classical music concert-goers and travellers.
-          </p>
-          <ul class="timeline-bullets">
-            <li>Institutional fundraising & grant-writing</li>
-            <li>Market research & future development analysis (client experience, digitalisation)</li>
-            <li>Data analysis for ticket pricing strategy & audience segmentation</li>
-            <li>Dashboards & internal reporting (budget, sales goals, KPIs)</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">ERDA · Riga</div>
-          <div class="timeline-role">Project Assistant</div>
-          <div class="timeline-date">Oct 2018 – Feb 2020 · 1 yr 5 mos</div>
-        </div>
-
-        <div class="timeline-item fade-up">
-          <div class="timeline-company">Rimi Baltic Group · Riga</div>
-          <div class="timeline-role">Intern, Category Management</div>
-          <div class="timeline-date">Jul 2017 – Aug 2017 · 2 months</div>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="section-inner">
-      <p class="section-label">Academic background</p>
-      <h2 class="section-title">Education</h2>
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience" class="panel deep">
+    <div class="panel-inner">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0;">
+        <div class="eyebrow" style="margin-bottom: 0;">
+          <div class="bar"></div>
+          <div class="text">Career</div>
+        </div>
+        <div class="section-counter">02 / 04</div>
+      </div>
+
+      <div class="h-large fade-up" style="margin-top: 28px;">Experience</div>
+
+      <div class="exp-list">
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">WorkFlex · Amsterdam</div>
+            <div class="exp-role">B2B Marketing Manager</div>
+            <div class="exp-date">May 2024 – Present</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">
+              Driving marketing initiatives to scale WorkFlex and enter new markets. WorkFlex is among
+              the fastest-growing HR Tech startups in the DACH region — empowering employees to work
+              remotely and travel without compliance risks.
+            </p>
+            <ul class="exp-bullets">
+              <li>Content marketing, social media &amp; SEO strategy</li>
+              <li>Events planning and website development</li>
+              <li>New market entry campaigns across Europe</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">WorkFlex · Amsterdam</div>
+            <div class="exp-role">Strategic Project Manager</div>
+            <div class="exp-date">July 2022 – May 2024 · 1 yr 11 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">
+              Joined WorkFlex in its early days, playing a key role in setting the company up for
+              hypergrowth. Contributions spanned marketing, sales enablement, people operations, and
+              cross-functional strategy.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">ERDA · Riga</div>
+            <div class="exp-role">Project Director</div>
+            <div class="exp-date">Nov 2021 – May 2022 · 7 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">
+              Led strategic projects at a leading Baltic HR &amp; communications agency, working closely
+              with C-level executives across IT, utilities, and retail industries.
+            </p>
+            <ul class="exp-bullets">
+              <li>Employer branding strategies for five prominent companies</li>
+              <li>Job market research across regions of Latvia</li>
+              <li>Employee satisfaction surveys with C-level presentations</li>
+              <li>HR &amp; business process setup and performance tracking</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">ERDA · Riga</div>
+            <div class="exp-role">Project Manager</div>
+            <div class="exp-date">Feb 2020 – Nov 2021 · 1 yr 10 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">
+              Managed complex client projects with diverse stakeholders, developing skills in
+              adaptability, communication, and efficient resource allocation.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">Riga Jurmala Music Festival · Riga</div>
+            <div class="exp-role">Development Manager</div>
+            <div class="exp-date">May 2019 – Nov 2021 · 2 yrs 7 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">
+              One of Europe's premier summer classical music festivals. Helped put Latvia on the
+              international map for classical music concert-goers and travellers.
+            </p>
+            <ul class="exp-bullets">
+              <li>Institutional fundraising &amp; grant-writing</li>
+              <li>Market research &amp; future development analysis</li>
+              <li>Data analysis for ticket pricing &amp; audience segmentation</li>
+              <li>Dashboards &amp; internal reporting (budget, sales goals, KPIs)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">ERDA · Riga</div>
+            <div class="exp-role">Project Assistant</div>
+            <div class="exp-date">Oct 2018 – Feb 2020 · 1 yr 5 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">Early-career role supporting a fast-paced strategic HR consultancy.</p>
+          </div>
+        </div>
+
+        <div class="exp-item fade-up">
+          <div class="exp-left">
+            <div class="exp-company">Rimi Baltic Group · Riga</div>
+            <div class="exp-role">Intern, Category Management</div>
+            <div class="exp-date">Jul 2017 – Aug 2017 · 2 mos</div>
+          </div>
+          <div class="exp-right">
+            <p class="exp-desc">Internship in category management at one of the Baltics' largest retail groups.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section id="education" class="panel">
+    <div class="panel-inner">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="eyebrow" style="margin-bottom: 0;">
+          <div class="bar"></div>
+          <div class="text">Academic background</div>
+        </div>
+        <div class="section-counter">03 / 04</div>
+      </div>
+
+      <div class="h-large fade-up" style="margin-top: 28px; margin-bottom: 0;">Education</div>
+
       <div class="edu-grid">
         <div class="edu-card fade-up">
-          <div class="edu-icon">🎓</div>
+          <div class="edu-num">01</div>
           <div class="edu-school">Stockholm School of Economics in Riga</div>
-          <div class="edu-degree">Bachelor's · Economics & Business</div>
+          <div class="edu-degree">Bachelor's degree · Economics &amp; Business</div>
           <div class="edu-years">2016 – 2019</div>
         </div>
         <div class="edu-card fade-up">
-          <div class="edu-icon">📈</div>
+          <div class="edu-num">02</div>
           <div class="edu-school">Turing College</div>
           <div class="edu-degree">Data Analytics</div>
           <div class="edu-years">Feb 2022 – Aug 2022</div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-inner">
-      <p class="section-label" style="color: var(--teal-lt);">Let's connect</p>
-      <h2 class="section-title">Get in touch</h2>
-      <div class="contact-grid">
-        <a href="mailto:bileskalneliva@gmail.com" class="contact-card">
-          <div class="contact-card-icon">✉️</div>
-          <div class="contact-card-text">
-            <span class="contact-card-label">Email</span>
-            <span class="contact-card-value">bileskalneliva@gmail.com</span>
-          </div>
-        </a>
-        <a href="https://www.linkedin.com/in/liva-bileskalne" target="_blank" class="contact-card">
-          <div class="contact-card-icon">💼</div>
-          <div class="contact-card-text">
-            <span class="contact-card-label">LinkedIn</span>
-            <span class="contact-card-value">liva-bileskalne</span>
-          </div>
-        </a>
-        <div class="contact-card" style="cursor: default;">
-          <div class="contact-card-icon">📍</div>
-          <div class="contact-card-text">
-            <span class="contact-card-label">Location</span>
-            <span class="contact-card-value">Riga, Latvia</span>
-          </div>
+      <div class="end row" style="margin-top: 64px;">
+        <div class="pull" style="font-size: 1.3rem; text-align: right;">
+          Economics at heart.<br>Data analytics by choice.
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ── CONTACT ── -->
+  <section id="contact" class="panel deep">
+    <div class="panel-inner">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;">
+        <div class="eyebrow" style="margin-bottom: 0;">
+          <div class="bar"></div>
+          <div class="text">Let's connect</div>
+        </div>
+        <div class="section-counter">04 / 04</div>
+      </div>
+
+      <div class="h-large fade-up">Get in touch.</div>
+
+      <div class="contact-grid fade-up">
+        <a href="mailto:bileskalneliva@gmail.com" class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">bileskalneliva@gmail.com</div>
+        </a>
+        <a href="https://www.linkedin.com/in/liva-bileskalne" target="_blank" class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">liva-bileskalne</div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Riga, Latvia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    © 2026 Līva Bileskalne · Built from her CV
+    <div class="footer-name">Līva Bileskalne</div>
+    <div class="footer-sub">© 2026 · Built from her CV</div>
   </footer>
 
   <script>
-    // Scroll fade-in
     const observer = new IntersectionObserver(
       entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   </script>
